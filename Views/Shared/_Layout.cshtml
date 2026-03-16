@@ -27,6 +27,9 @@
     </nav>
     <div class="container body-content">
         @RenderBody()
+
+        @RenderSection("CalculatorSection", required: false)
+
         <hr />
         <footer>
             <p>&copy; @DateTime.Now.Year - мое приложение ASP.NET</p>

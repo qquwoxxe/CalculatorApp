@@ -1,4 +1,8 @@
-﻿@model CalculatorApp.Models.CalculatorModel
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model CalculatorApp.Models.CalculatorModel
 
 @{
     ViewBag.Title = "Калькулятор";
@@ -18,7 +22,7 @@
 
     <div>
         @Html.LabelFor(m => m.Operand2)
-        @Html.TextBoxFor(m => m.Operand2, new { type = "text"})
+        @Html.TextBoxFor(m => m.Operand2, new { type = "text" })
         @Html.ValidationMessageFor(m => m.Operand2)
     </div>
 
@@ -31,11 +35,39 @@
     </div>
 
     <div>
-        <input type="submit" value="Вычислить" />
+        <input type="submit" name="submitButton" value="Вычислить" />
+        <input type="submit" name="submitButton" value="Очистить" />
     </div>
 
-    if (Model != null && Model.Result != 0)
+    if (Model != null)
     {
-        <h3>Результат: @Model.Result</h3>
+
+        if (Model.Result == ViewBag.ExpectedValue)
+        {
+            <div style="color: green; font-weight: bold;">
+                Результат совпадает с ожидаемым значением (@ViewBag.ExpectedValue)!
+            </div>
+        }
+        else if (Model.Result != 0)
+        {
+            <div style="color: blue;">
+                Результат: @Model.Result (ожидалось @ViewBag.ExpectedValue)
+            </div>
+        }
+
+
+        if (Model.Result != 0)
+        {
+            <h3>Результат: @Model.Result</h3>
+        }
     }
+}
+
+@section CalculatorSection {
+    <div style="margin-top: 20px; padding: 10px; background-color: #e8f4f8; border-radius: 5px;">
+        <p><strong>📌 Информация о калькуляторе</strong></p>
+        <p>Типы операндов: ushort и double (вариант 6)</p>
+        <p>Выбор операции: выпадающий список (вариант Б)</p>
+        <p>Макет подключен явно (без _ViewStart.cshtml)</p>
+    </div>
 }

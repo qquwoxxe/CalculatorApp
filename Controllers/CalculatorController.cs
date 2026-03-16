@@ -16,8 +16,22 @@ namespace CalculatorApp.Controllers
         }
 
         [HttpPost]
-        public ActionResult Index(CalculatorModel model)
+        public ActionResult Index(CalculatorModel model, string submitButton)
         {
+            ViewBag.ExpectedValue = 13;
+
+            if (submitButton == "Очистить")
+            {
+                // Очищаем модель
+                model.Operand1 = 0;
+                model.Operand2 = 0;
+                model.Operation = null;
+                model.Result = 0;
+                ModelState.Clear();
+
+                return View(model);
+            }
+
             switch (model.Operation)
             {
                 case "+":
