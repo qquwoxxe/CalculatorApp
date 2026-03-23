@@ -22,7 +22,6 @@ namespace CalculatorApp.Controllers
 
             if (submitButton == "Очистить")
             {
-                // Очищаем модель
                 model.Operand1 = 0;
                 model.Operand2 = 0;
                 model.Operation = null;
@@ -32,24 +31,46 @@ namespace CalculatorApp.Controllers
                 return View(model);
             }
 
-            switch (model.Operation)
+            if (ModelState.IsValid)
             {
-                case "+":
-                    model.Result = model.Operand1 + model.Operand2;
-                    break;
-                case "-":
-                    model.Result = model.Operand1 - model.Operand2;
-                    break;
-                case "*":
-                    model.Result = model.Operand1 * model.Operand2;
-                    break;
-                case "/":
-                    if (model.Operand2 != 0)
-                        model.Result = model.Operand1 / model.Operand2;
-                    break;
+                switch (model.Operation)
+                {
+                    case "+":
+                        model.Result = model.Operand1 + model.Operand2;
+                        break;
+                    case "-":
+                        model.Result = model.Operand1 - model.Operand2;
+                        break;
+                    case "*":
+                        model.Result = model.Operand1 * model.Operand2;
+                        break;
+                    case "/":
+                        if (model.Operand2 != 0)
+                            model.Result = model.Operand1 / model.Operand2;
+                        else
+                            ModelState.AddModelError("", "Деление на ноль невозможно");
+                        break;
+                    default:
+                        ModelState.AddModelError("Operation", "Выберите операцию");
+                        break;
+                }
+
+                if (ModelState.IsValid && model.Result != 0)
+                {
+                    string expression = $"{model.Operand1} {model.Operation} {model.Operand2} = {model.Result}";
+                    HttpCookie cookie = new HttpCookie("CalculatorExpression");
+                    cookie.Value = expression;
+                    cookie.Expires = DateTime.Now.AddDays(7);
+                    Response.Cookies.Add(cookie);
+                }
             }
 
+
             return View(model);
+        }
+        public ActionResult ResultDetails()
+        {
+            return View();
         }
     }
 }

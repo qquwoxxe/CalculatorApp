@@ -14,23 +14,23 @@
 {
     @Html.ValidationSummary(true, "", new { @class = "text-danger" })
 
-    <div>
-        @Html.LabelFor(m => m.Operand1)
-        @Html.TextBoxFor(m => m.Operand1, new { type = "number", step = "1" })
-        @Html.ValidationMessageFor(m => m.Operand1)
-    </div>
+<div>
+    @Html.LabelFor(m => m.Operand1)
+    @Html.TextBoxFor(m => m.Operand1, new { @class = "calculator-input", type = "number", step = "1" })
+    @Html.ValidationMessageFor(m => m.Operand1, "", new { @class = "text-danger" })
+</div>
 
-    <div>
-        @Html.LabelFor(m => m.Operand2)
-        @Html.TextBoxFor(m => m.Operand2, new { type = "text" })
-        @Html.ValidationMessageFor(m => m.Operand2)
-    </div>
+<div>
+    @Html.LabelFor(m => m.Operand2)
+    @Html.TextBoxFor(m => m.Operand2, new { @class = "calculator-input", type = "text" })
+    @Html.ValidationMessageFor(m => m.Operand2, "", new { @class = "text-danger" })
+</div>
 
     <div>
         @Html.LabelFor(m => m.Operation)
         @Html.DropDownListFor(m => m.Operation,
             new SelectList(new[] { "+", "-", "*", "/" }),
-            "Выберите операцию")
+            "Выберите операцию", new { @class = "calculator-input" })
         @Html.ValidationMessageFor(m => m.Operation)
     </div>
 
@@ -62,6 +62,10 @@
         }
     }
 }
+
+<div style="margin-top: 20px;">
+    @Html.ActionLink("Посмотреть детали последней операции", "ResultDetails", "Calculator", null, new { @class = "calculator-button" })
+</div>
 
 @section CalculatorSection {
     <div style="margin-top: 20px; padding: 10px; background-color: #e8f4f8; border-radius: 5px;">
